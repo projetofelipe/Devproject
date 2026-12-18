@@ -9,7 +9,6 @@ function chaveSecreta(): string {
   return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 }
 const SECRETA = chaveSecreta();
-const JWT_SECRETA = SECRETA.split('.').length === 3; // chave antiga (service_role) também vai no Authorization
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -20,7 +19,8 @@ class Erro extends Error { constructor(public st: number, m: string) { super(m);
 const resposta = (st: number, o: unknown) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
 function cab(extra: Record<string, string> = {}) {
-  return { apikey: SECRETA, ...(JWT_SECRETA ? { Authorization: `Bearer ${SECRETA}` } : {}), 'Content-Type': 'application/json', ...extra };
+  // igual ao supabase-js: a chave secreta vai no apikey e no Authorization
+  return { apikey: SECRETA, Authorization: `Bearer ${SECRETA}`, 'Content-Type': 'application/json', ...extra };
 }
 async function chamar(caminho: string, init: RequestInit = {}) {
   const r = await fetch(URL_BASE + caminho, { ...init, headers: cab((init.headers || {}) as Record<string, string>) });
@@ -31,7 +31,7 @@ async function chamar(caminho: string, init: RequestInit = {}) {
     if (/password/i.test(m)) throw new Erro(400, 'A senha não foi aceita. Use pelo menos 8 caracteres, misturando letras e números.');
     if (/email/i.test(m)) throw new Erro(400, 'Esse usuário não foi aceito. Use letras sem acento, números, ponto ou hífen.');
     console.error(caminho, r.status, t);
-    throw new Erro(500, 'Ocorreu um erro inesperado. Tente novamente.');
+    throw new Erro(500, `Ocorreu um erro inesperado. Tente novamente. (detalhe: ${caminho.split('?')[0]} ${r.status} ${m.slice(0, 120)})`);
   }
   return j;
 }
@@ -79,6 +79,6 @@ Deno.serve(async (req) => {
   } catch (e) {
     if (e instanceof Erro) return resposta(e.st, { erro: e.message });
     console.error(e);
-    return resposta(500, { erro: 'Ocorreu um erro inesperado. Tente novamente.' });
+    return resposta(500, { erro: `Ocorreu um erro inesperado. Tente novamente. (detalhe: ${String((e as Error)?.message || e).slice(0, 120)})` });
   }
 });
