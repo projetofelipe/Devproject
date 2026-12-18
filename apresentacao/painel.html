@@ -1,0 +1,129 @@
+<div class='oc' id='painel'>
+<nav class='oc-menu' id='menu' role='tablist' aria-label='Menu'><button type='button' role='tab' data-aba='panorama' class='on' aria-selected='true'>Panorama de Ocorrências</button><button type='button' role='tab' data-aba='higienizacao' aria-selected='false'>Higienização</button><button type='button' role='tab' data-aba='reembolso' aria-selected='false'>Reembolso</button><button type='button' role='tab' data-aba='atualizacoes' aria-selected='false'>Atualizações</button></nav>
+<section data-sec id='panorama'>
+<header class='oc-top'>
+<div><h1 class='oc-title'>PANORAMA DE <span class='oc-red'>OCORRÊNCIAS</span></h1>
+<p class='oc-lede' id='resumo-frase'>No período, <b class='dash-skeleton' data-draw='res' data-source='resumo' data-field='total' data-row='0' data-fmt='int'>—</b> ocorrências sobre <b class='dash-skeleton' data-draw='res' data-source='resumo' data-field='vendas' data-row='0' data-fmt='int'>—</b> vendas (<b class='dash-skeleton' data-draw='res' data-source='resumo' data-field='pct' data-row='0' data-fmt='pct'>—</b>). Devoluções são <b class='dash-skeleton' data-draw='res' data-source='resumo' data-field='dist_devolucoes' data-row='0' data-fmt='pct'>—</b> das ocorrências.</p></div>
+<div class='oc-per' id='periodo'>Período:<strong data-draw='periodo' data-source='mensal'>—</strong></div>
+</header>
+<div class='oc-grid'>
+<aside class='oc-side' id='filtros'>
+<div class='oc-box'>
+<label class='oc-lab' for='oc-ano'>Ano</label>
+<select id='oc-ano' class='dash-select' data-draw='anoSel' data-source='ocorrencias' aria-label='Ano'></select>
+<label class='oc-lab' for='oc-mes'>Mês</label>
+<select id='oc-mes' class='dash-select' data-filtro='mes' aria-label='Mês'><option value=''>Todos</option><option value='1'>Janeiro</option><option value='2'>Fevereiro</option><option value='3'>Março</option><option value='4'>Abril</option><option value='5'>Maio</option><option value='6'>Junho</option><option value='7'>Julho</option><option value='8'>Agosto</option><option value='9'>Setembro</option><option value='10'>Outubro</option><option value='11'>Novembro</option><option value='12'>Dezembro</option></select>
+<button type='button' class='oc-btn sec' data-acao='limpar'>Limpar filtros</button>
+</div>
+<button type='button' class='oc-btn' data-acao='adicionar'>+ Adicionar mês</button>
+<button type='button' class='oc-btn sec' data-acao='editar' aria-expanded='false'>✎ Editar dados</button>
+<p class='oc-note'>Dica: clique numa linha da tabela para editar aquele mês.</p>
+<p class='oc-note'>Fonte: dados internos da empresa</p>
+</aside>
+<div>
+<section class='oc-box oc-ed' id='editor' hidden>
+<h2 data-titulo='editar'>Editar dados do mês</h2><h2 data-titulo='adicionar' hidden>Adicionar mês</h2>
+<form data-form='editor'>
+<label><span class='oc-lab'>Ano</span><input class='oc-in' type='number' min='2000' max='2100' step='1' data-campo='ano'></label>
+<label><span class='oc-lab'>Mês</span><select class='oc-in' data-campo='mes'><option value='1'>Janeiro</option><option value='2'>Fevereiro</option><option value='3'>Março</option><option value='4'>Abril</option><option value='5'>Maio</option><option value='6'>Junho</option><option value='7'>Julho</option><option value='8'>Agosto</option><option value='9'>Setembro</option><option value='10'>Outubro</option><option value='11'>Novembro</option><option value='12'>Dezembro</option></select></label>
+<label><span class='oc-lab'>Vendas</span><input class='oc-in' type='number' min='0' step='1' data-campo='vendas'></label>
+<label><span class='oc-lab'>Cancelamentos</span><input class='oc-in' type='number' min='0' step='1' data-campo='cancelamentos'></label>
+<label><span class='oc-lab'>Devoluções</span><input class='oc-in' type='number' min='0' step='1' data-campo='devolucoes'></label>
+<label><span class='oc-lab'>PROCON</span><input class='oc-in' type='number' min='0' step='1' data-campo='procon'></label>
+<label><span class='oc-lab'>Processos</span><input class='oc-in' type='number' min='0' step='1' data-campo='processos'></label>
+<label><span class='oc-lab'>Reclame Aqui</span><input class='oc-in' type='number' min='0' step='1' data-campo='reclameAqui'></label>
+<p class='oc-msg' data-msg='novo' hidden>Mês sem dados: ele será criado ao salvar.</p>
+<p class='oc-msg' data-msg='existente' hidden>Editando um mês que já existe.</p>
+<p class='oc-msg ok' data-msg='salvo' hidden>Salvo. O painel já foi atualizado.</p>
+<p class='oc-msg ok' data-msg='excluido' hidden>Mês excluído.</p>
+<p class='oc-msg' data-msg='invalido' hidden>Confira ano, mês e valores (números inteiros a partir de 0).</p>
+<p class='oc-msg' data-msg='erro' hidden>Isso não foi salvo. Só editores do painel podem alterar os dados.</p>
+<p class='oc-msg' data-msg='confirmar' hidden>Clique em “Confirmar exclusão” para apagar este mês.</p>
+<div class='acts'><button type='submit' class='oc-btn'>Salvar</button><button type='button' class='oc-btn sec' data-acao='excluir' disabled>Excluir mês</button><button type='button' class='oc-btn sec' data-acao='confirmar' hidden>Confirmar exclusão</button><button type='button' class='oc-btn sec' data-acao='fechar'>Fechar</button></div>
+</form>
+</section>
+<div class='oc-kpis' id='indicadores'>
+<div class='oc-box oc-kpi' id='kpi-vendas'><div><div class='v dash-skeleton' data-draw='res' data-source='resumo' data-field='vendas' data-row='0' data-fmt='int'>—</div><div class='l'>Vendas totais</div><div class='s'><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='meses' data-row='0' data-fmt='int'>—</span> meses</div></div><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='9' cy='20' r='1.5'/><circle cx='18' cy='20' r='1.5'/><path d='M2 3h3l2.5 12h11.5l2-8H6.2'/></svg></div>
+<div class='oc-box oc-kpi' id='kpi-cancelamentos'><div><div class='v dash-skeleton' data-draw='res' data-source='resumo' data-field='cancelamentos' data-row='0' data-fmt='int'>—</div><div class='l'>Cancelamentos</div><div class='s'><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='pct_cancelamentos' data-row='0' data-fmt='pct'>—</span> das vendas</div></div><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M9 9l6 6M15 9l-6 6'/></svg></div>
+<div class='oc-box oc-kpi' id='kpi-devolucoes'><div><div class='v dash-skeleton' data-draw='res' data-source='resumo' data-field='devolucoes' data-row='0' data-fmt='int'>—</div><div class='l'>Devoluções</div><div class='s'><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='pct_devolucoes' data-row='0' data-fmt='pct'>—</span> das vendas</div></div><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 14L4 9l5-5'/><path d='M4 9h10a6 6 0 0 1 0 12h-3'/></svg></div>
+<div class='oc-box oc-kpi' id='kpi-procon'><div><div class='v dash-skeleton' data-draw='res' data-source='resumo' data-field='procon' data-row='0' data-fmt='int'>—</div><div class='l'>PROCON</div><div class='s'><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='pct_procon' data-row='0' data-fmt='pct'>—</span> das vendas</div></div><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='8' r='4'/><path d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/></svg></div>
+<div class='oc-box oc-kpi' id='kpi-processos'><div><div class='v dash-skeleton' data-draw='res' data-source='resumo' data-field='processos' data-row='0' data-fmt='int'>—</div><div class='l'>Processos</div><div class='s'><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='pct_processos' data-row='0' data-fmt='pct'>—</span> das vendas</div></div><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12.5 5.5l5 5-3 3-5-5z'/><path d='M14 4l6 6M11 7l6 6M10.5 11.5L3 19l2 2 7.5-7.5M3 22h10'/></svg></div>
+<div class='oc-box oc-kpi' id='kpi-reclameaqui'><div><div class='v dash-skeleton' data-draw='res' data-source='resumo' data-field='reclameAqui' data-row='0' data-fmt='int'>—</div><div class='l'>Reclame Aqui</div><div class='s'><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='pct_reclameAqui' data-row='0' data-fmt='pct'>—</span> das vendas</div></div><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 7l1.5 3.2 3.5.4-2.6 2.4.7 3.5L12 14.8 8.9 16.5l.7-3.5L7 10.6l3.5-.4z'/></svg></div>
+</div>
+<div class='oc-mid'>
+<section class='oc-box' id='grafico-vendas'><h2>Vendas e <span class='oc-red'>%</span> de ocorrências por mês</h2>
+<div class='oc-leg'><span><i class='oc-dot cor-verm'></i>Vendas</span><span><i class='oc-dot cor-branco'></i>% de ocorrências sobre vendas</span></div>
+<div class='oc-chart dash-skeleton' data-draw='grafico' data-source='mensal'></div></section>
+<section class='oc-box' id='distribuicao'><h2>Distribuição das ocorrências</h2>
+<div class='oc-pie-wrap' data-source='resumo'><div class='oc-pie dash-skeleton' data-draw='pizza' data-source='resumo'></div>
+<ul class='oc-pleg'>
+<li><i class='oc-dot cor-verm'></i>Devoluções<small><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='devolucoes' data-row='0' data-fmt='int'>—</span> (<span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='dist_devolucoes' data-row='0' data-fmt='pct'>—</span>)</small></li>
+<li><i class='oc-dot cor-azul'></i>Cancelamentos<small><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='cancelamentos' data-row='0' data-fmt='int'>—</span> (<span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='dist_cancelamentos' data-row='0' data-fmt='pct'>—</span>)</small></li>
+<li><i class='oc-dot cor-laranja'></i>PROCON<small><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='procon' data-row='0' data-fmt='int'>—</span> (<span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='dist_procon' data-row='0' data-fmt='pct'>—</span>)</small></li>
+<li><i class='oc-dot cor-roxo'></i>Processos<small><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='processos' data-row='0' data-fmt='int'>—</span> (<span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='dist_processos' data-row='0' data-fmt='pct'>—</span>)</small></li>
+<li><i class='oc-dot cor-amarelo'></i>Reclame Aqui<small><span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='reclameAqui' data-row='0' data-fmt='int'>—</span> (<span class='dash-skeleton' data-draw='res' data-source='resumo' data-field='dist_reclameAqui' data-row='0' data-fmt='pct'>—</span>)</small></li>
+</ul></div></section>
+</div>
+<section class='oc-box' id='detalhamento'><h2>Detalhamento das ocorrências por mês</h2>
+<div class='oc-tw'><table class='oc-t' data-source='mensal' data-row-key='id'><thead><tr><th>Mês</th><th data-field='vendas'>Vendas</th><th data-field='cancelamentos'>Cancelamentos</th><th data-field='devolucoes'>Devoluções</th><th data-field='procon'>PROCON</th><th data-field='processos'>Processos</th><th data-field='reclameAqui'>Reclame Aqui</th><th data-field='total'>Total de ocorrências</th><th data-field='pct'>% sobre as vendas</th></tr></thead><tbody data-draw='tabela'></tbody><tfoot><tr><td>TOTAL</td><td><span data-draw='res' data-source='resumo' data-field='vendas' data-row='0' data-fmt='int'>—</span></td><td><span data-draw='res' data-source='resumo' data-field='cancelamentos' data-row='0' data-fmt='int'>—</span></td><td class='c-dev'><span data-draw='res' data-source='resumo' data-field='devolucoes' data-row='0' data-fmt='int'>—</span></td><td><span data-draw='res' data-source='resumo' data-field='procon' data-row='0' data-fmt='int'>—</span></td><td><span data-draw='res' data-source='resumo' data-field='processos' data-row='0' data-fmt='int'>—</span></td><td><span data-draw='res' data-source='resumo' data-field='reclameAqui' data-row='0' data-fmt='int'>—</span></td><td><span data-draw='res' data-source='resumo' data-field='total' data-row='0' data-fmt='int'>—</span></td><td><span data-draw='res' data-source='resumo' data-field='pct' data-row='0' data-fmt='pct'>—</span></td></tr></tfoot></table></div>
+</section>
+</div>
+</div>
+</section>
+
+<section data-sec id='higienizacao' hidden>
+<div class='oc-hero'>
+<div class='oc-hero-top'><svg class='oc-hico' viewBox='0 0 24 24' aria-hidden='true'><rect x='2' y='5' width='17' height='13' rx='2'/><path d='M2 7l8.5 6L19 7'/><circle cx='19' cy='17' r='4'/><path d='M17.5 17l1 1 2-2'/></svg><h1 class='oc-title'>HIGIENIZAÇÃO <span class='oc-red'>MAILING</span></h1></div>
+<div class='oc-tools'><label><span class='oc-lab'>Mês exibido</span><select class='dash-select' data-draw='higSel' data-source='higienizacao' aria-label='Mês exibido'></select></label><button type='button' class='oc-btn' data-a='novo'>+ Adicionar mês</button><button type='button' class='oc-btn sec' data-a='editarSel'>✎ Editar este mês</button></div>
+<div class='oc-box oc-ed' hidden><h2 data-t='editar'>Editar mês</h2><h2 data-t='adicionar' hidden>Adicionar mês</h2><form>
+<label><span class='oc-lab'>Ano</span><input class='oc-in' type='number' min='2000' max='2100' step='1' data-f='ano'></label>
+<label><span class='oc-lab'>Mês</span><select class='oc-in' data-f='mes'><option value='1'>Janeiro</option><option value='2'>Fevereiro</option><option value='3'>Março</option><option value='4'>Abril</option><option value='5'>Maio</option><option value='6'>Junho</option><option value='7'>Julho</option><option value='8'>Agosto</option><option value='9'>Setembro</option><option value='10'>Outubro</option><option value='11'>Novembro</option><option value='12'>Dezembro</option></select></label>
+<label><span class='oc-lab'>Leads</span><input class='oc-in' type='number' min='0' step='1' data-f='leads'></label>
+<label><span class='oc-lab'>Valor (R$)</span><input class='oc-in' type='number' min='0' step='0.01' data-f='valor'></label>
+<p class='oc-msg' data-m='novo' hidden>Mês novo: será criado ao salvar.</p><p class='oc-msg' data-m='existente' hidden>Editando um mês que já existe.</p><p class='oc-msg ok' data-m='salvo' hidden>Salvo. O painel já foi atualizado.</p><p class='oc-msg ok' data-m='excluido' hidden>Excluído.</p><p class='oc-msg' data-m='invalido' hidden>Confira os campos: todos precisam de valores válidos.</p><p class='oc-msg' data-m='erro' hidden>Isso não foi salvo. Só editores do painel podem alterar os dados.</p><p class='oc-msg' data-m='confirmar' hidden>Clique em “Confirmar exclusão” para apagar este mês.</p>
+<div class='acts'><button type='submit' class='oc-btn'>Salvar</button><button type='button' class='oc-btn sec' data-a='excluir' disabled>Excluir</button><button type='button' class='oc-btn sec' data-a='confirmar' hidden>Confirmar exclusão</button><button type='button' class='oc-btn sec' data-a='fechar'>Fechar</button></div>
+</form></div>
+<ul class='oc-rows'>
+<li><span class='oc-ic'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2'/><circle cx='17' cy='17' r='3'/><path d='M15.8 17l.8.8 1.6-1.6'/></svg></span><span class='oc-tri'></span><div class='oc-big dash-skeleton' data-draw='val' data-source='hig_sel' data-field='mes' data-row='0' data-fmt='mes'>—</div></li>
+<li><span class='oc-ic'><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='9' cy='8' r='3'/><circle cx='17' cy='9' r='2.5'/><path d='M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5'/></svg></span><span class='oc-tri'></span><div><div class='oc-lbl'>Leads:</div><div class='oc-huge dash-skeleton' data-draw='val' data-source='hig_sel' data-field='leads' data-row='0' data-fmt='int'>—</div></div></li>
+<li><span class='oc-ic'><svg viewBox='0 0 24 24' aria-hidden='true'><ellipse cx='10' cy='6' rx='6' ry='2.5'/><path d='M4 6v10c0 1.4 2.7 2.5 6 2.5M16 6v4M4 11c0 1.4 2.7 2.5 6 2.5'/><circle cx='17' cy='16' r='5'/><path d='M17 13.5v5'/></svg></span><span class='oc-tri'></span><div><div class='oc-lbl'>Valor:</div><div class='oc-huge dash-skeleton' data-draw='val' data-source='hig_sel' data-field='valor' data-row='0' data-fmt='brl'>—</div></div></li>
+</ul>
+</div>
+<div class='oc-box' id='hig-historico'><h2>Histórico por mês</h2><p class='oc-note'>Clique numa linha para editar.</p><div class='oc-tw'><table class='oc-t' data-source='higienizacao' data-row-key='id'><thead><tr><th>Mês</th><th data-field='leads'>Leads</th><th data-field='valor'>Valor (R$)</th></tr></thead><tbody data-draw='higTab'></tbody></table></div></div>
+</section>
+
+<section data-sec id='reembolso' hidden>
+<div class='oc-hero'>
+<div class='oc-hero-top'><svg class='oc-hico' viewBox='0 0 24 24' aria-hidden='true'><rect x='2' y='5' width='18' height='13' rx='2'/><path d='M14 9H6M8 7L6 9l2 2'/><circle cx='18' cy='17' r='4'/><circle cx='18' cy='17' r='1'/></svg><h1 class='oc-title'>SAC - <span class='oc-red'>REEMBOLSO</span></h1></div>
+<div class='oc-tools'><label><span class='oc-lab'>Competência exibida</span><select class='dash-select' data-draw='reeSel' data-source='reembolso' aria-label='Competência exibida'></select></label><button type='button' class='oc-btn' data-a='novo'>+ Adicionar competência</button><button type='button' class='oc-btn sec' data-a='editarSel'>✎ Editar esta competência</button></div>
+<div class='oc-box oc-ed' hidden><h2 data-t='editar'>Editar competência</h2><h2 data-t='adicionar' hidden>Adicionar competência</h2><form>
+<label><span class='oc-lab'>Início</span><input class='oc-in' type='date' data-f='inicio'></label>
+<label><span class='oc-lab'>Fim</span><input class='oc-in' type='date' data-f='fim'></label>
+<label><span class='oc-lab'>Valor do período (R$)</span><input class='oc-in' type='number' min='0' step='0.01' data-f='valor'></label>
+<label><span class='oc-lab'>Total acumulado (R$)</span><input class='oc-in' type='number' min='0' step='0.01' data-f='total'></label>
+<p class='oc-msg' data-m='novo' hidden>Competência nova: será criada ao salvar.</p><p class='oc-msg' data-m='existente' hidden>Editando uma competência que já existe.</p><p class='oc-msg ok' data-m='salvo' hidden>Salvo. O painel já foi atualizado.</p><p class='oc-msg ok' data-m='excluido' hidden>Excluída.</p><p class='oc-msg' data-m='invalido' hidden>Confira os campos: datas completas (início até o fim) e valores válidos.</p><p class='oc-msg' data-m='erro' hidden>Isso não foi salvo. Só editores do painel podem alterar os dados.</p><p class='oc-msg' data-m='confirmar' hidden>Clique em “Confirmar exclusão” para apagar esta competência.</p>
+<div class='acts'><button type='submit' class='oc-btn'>Salvar</button><button type='button' class='oc-btn sec' data-a='excluir' disabled>Excluir</button><button type='button' class='oc-btn sec' data-a='confirmar' hidden>Confirmar exclusão</button><button type='button' class='oc-btn sec' data-a='fechar'>Fechar</button></div>
+</form></div>
+<ul class='oc-rows'>
+<li><span class='oc-ic'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2'/><circle cx='17' cy='17' r='3'/><path d='M17 15.5V17l1 1'/></svg></span><span class='oc-tri'></span><div class='oc-split'><div><div class='oc-lbl'>Competência:</div><div class='oc-big dash-skeleton' data-draw='val' data-source='ree_sel' data-field='inicio' data-row='0' data-fmt='periodo'>—</div></div><span class='sep'></span><div><div class='oc-lbl'>Valor:</div><div class='oc-big dash-skeleton' data-draw='val' data-source='ree_sel' data-field='valor' data-row='0' data-fmt='brl'>—</div></div></div></li>
+<li><span class='oc-ic'><svg viewBox='0 0 24 24' aria-hidden='true'><ellipse cx='10' cy='6' rx='6' ry='2.5'/><path d='M4 6v10c0 1.4 2.7 2.5 6 2.5M16 6v4M4 11c0 1.4 2.7 2.5 6 2.5'/><circle cx='17' cy='16' r='5'/><path d='M17 13.5v5'/></svg></span><span class='oc-tri'></span><div><div class='oc-lbl'>Total:</div><div class='oc-huge dash-skeleton' data-draw='val' data-source='ree_sel' data-field='total' data-row='0' data-fmt='brl'>—</div></div></li>
+</ul>
+</div>
+<div class='oc-box' id='ree-historico'><h2>Histórico de competências</h2><p class='oc-note'>Clique numa linha para editar.</p><div class='oc-tw'><table class='oc-t' data-source='reembolso' data-row-key='id'><thead><tr><th>Competência</th><th data-field='valor'>Valor do período (R$)</th><th data-field='total'>Total acumulado (R$)</th></tr></thead><tbody data-draw='reeTab'></tbody></table></div></div>
+</section>
+
+<section data-sec id='atualizacoes' hidden>
+<div class='oc-hero'>
+<div class='oc-hero-top'><svg class='oc-hico' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2'/><circle cx='17' cy='17' r='3'/><path d='M15.8 17l.8.8 1.6-1.6'/></svg><h1 class='oc-title'>ATUALIZA<span class='oc-red'>ÇÕES</span></h1></div>
+<div class='oc-tools'><button type='button' class='oc-btn' data-a='novo'>+ Adicionar atualização</button><p class='oc-note'>Clique numa atualização para editar ou excluir.</p></div>
+<div class='oc-box oc-ed' hidden><h2 data-t='editar'>Editar atualização</h2><h2 data-t='adicionar' hidden>Adicionar atualização</h2><form>
+<label class='wide'><span class='oc-lab'>Texto</span><textarea class='oc-in' rows='3' data-f='texto'></textarea></label>
+<label><span class='oc-lab'>Ícone</span><select class='oc-in' data-f='icone'><option value='calendario'>Calendário</option><option value='pessoas'>Pessoas</option><option value='pessoa'>Pessoa</option><option value='aperto'>Acordo</option><option value='grafico'>Gráfico</option><option value='documento'>Documento</option><option value='dinheiro'>Dinheiro</option><option value='email'>E-mail</option><option value='reembolso'>Reembolso</option></select></label>
+<label><span class='oc-lab'>Ordem na lista</span><input class='oc-in' type='number' min='0' step='1' data-f='ordem'></label>
+<p class='oc-msg' data-m='novo' hidden>Atualização nova: será criada ao salvar.</p><p class='oc-msg' data-m='existente' hidden>Editando uma atualização.</p><p class='oc-msg ok' data-m='salvo' hidden>Salvo. O painel já foi atualizado.</p><p class='oc-msg ok' data-m='excluido' hidden>Excluída.</p><p class='oc-msg' data-m='invalido' hidden>Preencha o texto e uma ordem válida (número inteiro).</p><p class='oc-msg' data-m='erro' hidden>Isso não foi salvo. Só editores do painel podem alterar os dados.</p><p class='oc-msg' data-m='confirmar' hidden>Clique em “Confirmar exclusão” para apagar esta atualização.</p>
+<div class='acts'><button type='submit' class='oc-btn'>Salvar</button><button type='button' class='oc-btn sec' data-a='excluir' disabled>Excluir</button><button type='button' class='oc-btn sec' data-a='confirmar' hidden>Confirmar exclusão</button><button type='button' class='oc-btn sec' data-a='fechar'>Fechar</button></div>
+</form></div>
+<ul class='oc-rows oc-atu' data-draw='atuLista' data-source='atualizacoes'></ul>
+</div>
+</section>
+</div>
